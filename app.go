@@ -132,7 +132,7 @@ func (a *App) Start(listener net.Listener) {
 	go func() {
 		if err := a.server.Serve(listener); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			a.logger.Printf("server error: %v", err)
-			notifyError("Tech News Display error", err.Error())
+			notifyError("ByteMarquee error", err.Error())
 			a.Stop("server error")
 		}
 	}()

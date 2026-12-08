@@ -1,10 +1,10 @@
-# Tech News Display
+# ByteMarquee
 
 Turn a spare phone or tablet into a rotating tech news display. A Windows PC fetches RSS and Atom feeds and serves a page on your local network. The display shows one headline, summary, and image (when available) at a time. Tap the left or right half of the screen to move between stories, or let it advance on its own.
 
 ## Start the display
 
-For a 64-bit Intel or AMD Windows PC, the ready-to-run package is `TechNewsDisplay-windows-x64.zip`. Extract it and look for `TechNewsDisplay.exe`. If you downloaded GitHub’s **Source code (zip)** instead, [build the Windows app](#build-the-windows-app) first.
+For a 64-bit Intel or AMD Windows PC, [download ByteMarquee for Windows](https://github.com/WolfGamut/ByteMarquee/releases/latest/download/ByteMarquee-windows-x64.zip). Extract the ZIP and look for `TechNewsDisplay.exe`. If you downloaded GitHub’s **Source code (zip)** instead, [build the Windows app](#build-the-windows-app) first.
 
 1. Put the whole portable folder somewhere you can write to, such as your Documents folder. If it came in a ZIP, extract it first.
 2. Double-click `TechNewsDisplay.exe` on the PC. It opens **Display overview** in your browser.

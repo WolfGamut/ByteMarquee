@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions
 
-title Tech News Display - Boot Startup Installer
+title ByteMarquee - Boot Startup Installer
 
 set "TASK_NAME=TechNewsDisplay"
 set "APP_EXE=%~dp0TechNewsDisplay.exe"

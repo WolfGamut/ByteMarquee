@@ -79,7 +79,7 @@ func main() {
 		if strings.Contains(lower, "address already in use") || strings.Contains(lower, "only one usage") {
 			message := fmt.Sprintf("Port %d is already in use.\n\nClose the other app using that port or change the port in config.json.", cfg.Port)
 			logger.Printf("startup blocked: port %d is already in use", cfg.Port)
-			notifyError("Tech News Display already running?", message)
+			notifyError("ByteMarquee already running?", message)
 			return
 		}
 		fatalStartup("Could not start the local server.", err)
@@ -154,7 +154,7 @@ func fatalStartup(message string, err error) {
 	if err != nil {
 		full += "\n\n" + err.Error()
 	}
-	notifyError("Tech News Display error", full)
+	notifyError("ByteMarquee error", full)
 }
 
 func notifyError(title, message string) {

@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions
 
-title Tech News Display - Boot Startup Uninstaller
+title ByteMarquee - Boot Startup Uninstaller
 
 set "TASK_NAME=TechNewsDisplay"
 set "QUIET=0"

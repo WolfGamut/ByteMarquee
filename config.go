@@ -433,7 +433,7 @@ func normalizeSourceType(value string) string {
 
 func defaultConfig() Config {
 	return Config{
-		AppName:                 "Tech News Display",
+		AppName:                 "ByteMarquee",
 		Host:                    "0.0.0.0",
 		Port:                    8787,
 		OpenStatusPageOnLaunch:  true,
@@ -446,7 +446,7 @@ func defaultConfig() Config {
 		ImageRequestTimeoutSecs: 10,
 		MaxFeedItemsPerSource:   40,
 		MaxImageScrapeArticles:  10,
-		UserAgent:               "TechNewsDisplay/1.0 (+https://localhost)",
+		UserAgent:               "ByteMarquee/1.0 (+https://github.com/WolfGamut/ByteMarquee)",
 		LogFile:                 filepath.Join("data", "app.log"),
 		CacheFile:               filepath.Join("data", "cache.json"),
 		ContentMode:             contentModeStrict,

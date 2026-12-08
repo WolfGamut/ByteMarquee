@@ -1,10 +1,10 @@
 @echo off
 setlocal
 
-title Tech News Display - Release Build
+title ByteMarquee - Release Build
 
 echo ==================================================
-echo   Tech News Display - Windows Release Builder
+echo   ByteMarquee - Windows Release Builder
 echo ==================================================
 echo.
 

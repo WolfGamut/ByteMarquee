@@ -1,4 +1,4 @@
-Tech News Display — Third-party notices
+ByteMarquee — Third-party notices
 
 The Windows executable includes the following third-party components.
 

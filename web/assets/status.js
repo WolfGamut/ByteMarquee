@@ -113,7 +113,7 @@ function selectView() {
     else void openFilterEditor();
   }
   if (current.id === "sources") updateSourceView(true);
-  document.title = current.querySelector("h1").textContent + " · Tech News Display";
+  document.title = current.querySelector("h1").textContent + " · ByteMarquee";
   window.scrollTo(0, 0);
 }
 

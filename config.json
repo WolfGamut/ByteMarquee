@@ -1,5 +1,5 @@
 {
-  "appName": "Tech News Display",
+  "appName": "ByteMarquee",
   "host": "0.0.0.0",
   "port": 8787,
   "openStatusPageOnLaunch": true,
@@ -12,7 +12,7 @@
   "imageRequestTimeoutSeconds": 10,
   "maxFeedItemsPerSource": 40,
   "maxImageScrapeArticles": 10,
-  "userAgent": "TechNewsDisplay/1.0 (+https://localhost)",
+  "userAgent": "ByteMarquee/1.0 (+https://github.com/WolfGamut/ByteMarquee)",
   "logFile": "data/app.log",
   "cacheFile": "data/cache.json",
   "contentMode": "strict",
