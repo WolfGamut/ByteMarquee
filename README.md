@@ -1,6 +1,6 @@
 # ByteMarquee
 
-Turn a spare phone or tablet into a rotating tech news display. A Windows PC fetches RSS and Atom feeds and serves a page on your local network. The display shows one headline, summary, and image (when available) at a time. Tap the left or right half of the screen to move between stories, or let it advance on its own.
+Turn a spare phone or tablet into a rotating tech news display. A Windows PC (Linux and Mac coming soon) fetches RSS and Atom feeds and serves a page on your local network. The display shows one headline, summary, and image (when available) at a time. Tap the left or right half of the screen to move between stories, or let it advance on its own.
 
 ## Start the display
 
