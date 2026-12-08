@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#141516">
+    <title>Settings · Tech News Display</title>
+    <link rel="stylesheet" href="/assets/status.css">
+    <script defer src="/assets/status.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Tech News Display</a>
+        <a id="local-display-url" class="open-display" href="/" target="_blank" rel="noreferrer">Open display <span aria-hidden="true">↗</span></a>
+      </div>
+      <nav class="wrap nav" aria-label="Settings">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#sources">Sources</a>
+        <a href="#stories">Stories</a>
+        <a href="#filters">Filters</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section id="overview" class="view">
+        <div class="view-heading">
+          <h1>Display overview</h1>
+          <button id="refresh-button" class="action-button secondary"><span aria-hidden="true">↻</span> Refresh feeds</button>
+        </div>
+        <div class="connection">
+          <div class="connection-copy">
+            <h2>Connect a device</h2>
+            <p id="connection-help">Open this address on a phone or tablet on your network.</p>
+            <div class="address-row">
+              <a id="lan-display-url" class="display-address">Finding address…</a>
+              <button id="copy-address" class="copy-button" disabled>Copy address</button>
+            </div>
+          </div>
+          <div class="device-art" aria-hidden="true">
+            <div class="tablet"><div class="paper"><i></i><b></b><b></b><div class="paper-columns"></div></div></div>
+            <div class="phone"><div class="paper"><i></i><b></b><b></b><div class="paper-columns"></div></div></div>
+          </div>
+        </div>
+        <div class="readouts">
+          <div>
+            <span>Feed status</span>
+            <strong id="refresh-state">Checking…</strong>
+            <a id="feed-warning" href="#sources/attention" hidden></a>
+          </div>
+          <div><span>Stories in rotation</span><strong id="article-count">—</strong></div>
+          <div><span>Enabled sources</span><strong id="enabled-count">—</strong></div>
+          <div><span>Last successful refresh</span><strong id="last-refresh">—</strong></div>
+        </div>
+        <div id="refresh-error" class="source-note" hidden></div>
+        <div class="overview-columns">
+          <section class="overview-stories">
+            <div class="section-heading"><h2>Latest stories</h2><a href="#stories">View all <span aria-hidden="true">→</span></a></div>
+            <div id="latest-stories" class="latest-list"></div>
+          </section>
+          <section class="overview-settings">
+            <div class="section-heading"><h2>Display settings</h2></div>
+            <a class="setting-row" href="#sources"><span><strong>Feed sources</strong><small id="source-summary">Manage your feeds</small></span><b aria-hidden="true">→</b></a>
+            <a class="setting-row" href="#filters"><span><strong>Content filters</strong><small id="content-mode-pill">Manage filtering rules</small></span><b aria-hidden="true">→</b></a>
+            <details class="app-details">
+              <summary>App details</summary>
+              <dl class="paths"><dt>Configuration</dt><dd id="config-path"></dd><dt>Cache</dt><dd id="cache-path"></dd><dt>Log</dt><dd id="log-path"></dd></dl>
+              <button id="quit-button" class="action-button danger small">Quit app</button>
+            </details>
+          </section>
+        </div>
+      </section>
+
+      <section id="sources" class="view" hidden>
+        <div class="view-heading">
+          <h1 id="sources-heading">Feed sources</h1>
+          <a id="all-sources" class="action-button secondary" href="#sources" hidden>Show all sources</a>
+          <button id="open-add-source" class="action-button primary">Add source</button>
+        </div>
+        <p id="no-feed-issues" class="empty-state" hidden>No enabled feeds need attention.</p>
+        <section class="source-group"><h2>Built-in sources</h2><div id="built-in-sources" class="source-list"></div></section>
+        <section class="source-group"><h2>Custom sources</h2><div id="custom-sources" class="source-list"></div></section>
+      </section>
+
+      <section id="stories" class="view" hidden>
+        <div class="view-heading"><h1>Stories</h1></div>
+        <div class="story-switch" role="group" aria-label="Story list">
+          <button data-list="story-pool" aria-pressed="true">In rotation <span id="rotation-count"></span></button>
+          <button data-list="hidden-story-list" aria-pressed="false">Hidden <span id="hidden-count"></span></button>
+        </div>
+        <div id="story-pool" class="story-list"></div>
+        <div id="hidden-story-list" class="hidden-story-list" hidden></div>
+      </section>
+
+      <section id="filters" class="view" hidden>
+        <div class="view-heading">
+          <h1>Content filters</h1>
+          <p id="saved-filter-summary" class="saved-filter-summary" hidden></p>
+        </div>
+        <div id="filter-editor-content">
+          <div id="filter-load-state"><p role="status">Loading filters…</p></div>
+          <fieldset id="filter-workspace" aria-label="Filter settings" hidden>
+            <div class="preset-layout">
+              <div class="preset-settings">
+                <fieldset class="preset-picker">
+                  <legend>What do you want on your display?</legend>
+                  <p class="preset-help">Choosing a preset sets the required topics and starts in Strict mode. Your blocked rules carry over.</p>
+                  <div id="preset-choices" class="preset-choices"></div>
+                </fieldset>
+                <div class="filter-level">
+                  <label for="filter-level">Filtering level</label>
+                  <select id="filter-level" aria-describedby="filter-level-note">
+                    <option value="strict">Strict</option>
+                    <option value="balanced">Balanced</option>
+                    <option value="none">No Filter</option>
+                  </select>
+                  <p id="filter-level-note"></p>
+                </div>
+              </div>
+              <section class="preset-preview" aria-labelledby="filter-preview-heading">
+                <h2 id="filter-preview-heading">Story preview</h2>
+                <p id="filter-preview-count" role="status" aria-atomic="true">Checking the latest fetch…</p>
+                <p id="filter-preview-note"></p>
+                <ul id="filter-preview-stories" class="preview-headlines" hidden></ul>
+                <button type="button" id="retry-filter-preview" class="action-button secondary small" hidden>Retry preview</button>
+              </section>
+            </div>
+            <details class="advanced-rules">
+              <summary>Customize filter rules</summary>
+              <div id="advanced-filter-content"></div>
+            </details>
+            <div class="filter-editor-actions">
+              <p id="filter-change-state" role="status"></p>
+              <div class="filter-buttons">
+                <button id="cancel-filter-editor" class="action-button secondary" type="button" disabled>Discard edits</button>
+                <button id="save-filter-editor" class="action-button primary" type="button" disabled>Save filters</button>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+    </main>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <dialog id="add-source-modal" aria-labelledby="add-source-title">
+      <div class="panel-header"><h2 id="add-source-title">Add a feed source</h2><button id="close-add-source" class="icon-button" aria-label="Close add source dialog">×</button></div>
+      <div class="modal-grid">
+        <label class="field"><span>Feed URL</span><input id="add-source-url" type="url" placeholder="https://example.com/feed.xml"></label>
+        <label class="field"><span>Display name (optional)</span><input id="add-source-name" type="text" placeholder="Example News"></label>
+        <label class="field"><span>Feed type</span><select id="add-source-type"><option value="auto">Auto-detect</option><option value="rss">RSS</option><option value="atom">Atom</option></select></label>
+      </div>
+      <div id="test-source-status" class="test-status" role="status">Test the feed to preview its stories before saving.</div>
+      <div id="test-source-preview" class="preview-list"></div>
+      <div class="modal-actions"><button id="test-source-button" class="action-button secondary">Test feed</button><button id="save-source-button" class="action-button primary" disabled>Save source</button></div>
+    </dialog>
+  </body>
+</html>

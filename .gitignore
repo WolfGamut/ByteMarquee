@@ -1,0 +1,17 @@
+# Portable builds and files created while running the display
+/release/
+/data/
+*.exe
+/technewsdisplay
+*.test
+*.log
+*.zip
+
+# Machine-local settings and tools
+/.agents/
+/.codex/
+.env
+.env.*
+Thumbs.db
+Desktop.ini
+.DS_Store

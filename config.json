@@ -1,0 +1,112 @@
+{
+  "appName": "Tech News Display",
+  "host": "0.0.0.0",
+  "port": 8787,
+  "openStatusPageOnLaunch": true,
+  "refreshMinutes": 1440,
+  "articlePoolSize": 20,
+  "displaySeconds": 60,
+  "preferWindowHours": 24,
+  "fallbackWindowHours": 24,
+  "feedRequestTimeoutSeconds": 18,
+  "imageRequestTimeoutSeconds": 10,
+  "maxFeedItemsPerSource": 40,
+  "maxImageScrapeArticles": 10,
+  "userAgent": "TechNewsDisplay/1.0 (+https://localhost)",
+  "logFile": "data/app.log",
+  "cacheFile": "data/cache.json",
+  "contentMode": "strict",
+  "hiddenArticleURLs": [],
+  "sources": [
+    {
+      "id": "ars-technica",
+      "name": "Ars Technica",
+      "enabled": true,
+      "builtIn": true,
+      "type": "rss",
+      "url": "https://arstechnica.com/feed/",
+      "contentModeOverride": "default",
+      "allowTerms": ["hardware", "software", "chip", "chips", "cpu", "gpu", "ai", "security", "apple", "android", "pc", "developer", "science", "engineering", "battery", "robot", "robotics", "benchmark", "review", "gadget"]
+    },
+    {
+      "id": "techcrunch",
+      "name": "TechCrunch",
+      "enabled": true,
+      "builtIn": true,
+      "type": "rss",
+      "url": "https://techcrunch.com/feed/",
+      "contentModeOverride": "default",
+      "allowTerms": ["ai", "software", "hardware", "startup", "robot", "robotics", "developer", "app", "apps", "security", "chip", "chips", "drone", "cloud", "open source"]
+    },
+    {
+      "id": "engadget",
+      "name": "Engadget",
+      "enabled": true,
+      "builtIn": true,
+      "type": "rss",
+      "url": "https://www.engadget.com/rss.xml",
+      "contentModeOverride": "default",
+      "parserHints": {
+        "preferDescription": true,
+        "stripQueryKeys": ["src"]
+      }
+    },
+    {
+      "id": "toms-hardware",
+      "name": "Tom's Hardware",
+      "enabled": true,
+      "builtIn": true,
+      "type": "rss",
+      "url": "https://www.tomshardware.com/feeds.xml",
+      "contentModeOverride": "default"
+    },
+    {
+      "id": "9to5mac",
+      "name": "9to5Mac",
+      "enabled": true,
+      "builtIn": true,
+      "type": "rss",
+      "url": "https://9to5mac.com/feed/",
+      "contentModeOverride": "default",
+      "allowTerms": ["apple", "iphone", "ipad", "mac", "macbook", "imac", "ios", "ipados", "watchos", "vision pro", "apple silicon", "airpods", "homepod", "carplay"],
+      "blockTerms": ["bafta", "award", "awards", "season", "episode", "movie", "movies", "streaming", "tv series", "celebrity"]
+    },
+    {
+      "id": "anandtech",
+      "name": "AnandTech",
+      "enabled": false,
+      "builtIn": true,
+      "type": "rss",
+      "url": "https://www.anandtech.com/rss/",
+      "contentModeOverride": "default",
+      "notes": "Disabled by default because AnandTech's official RSS URL redirected to the forum instead of a feed on March 25, 2026. You can replace this URL later if the site restores a working feed."
+    },
+    {
+      "id": "gizmodo",
+      "name": "Gizmodo",
+      "enabled": true,
+      "builtIn": true,
+      "type": "rss",
+      "url": "https://gizmodo.com/feed",
+      "contentModeOverride": "default",
+      "allowTerms": ["ai", "artificial intelligence", "hardware", "software", "security", "cybersecurity", "apple", "iphone", "android", "google", "microsoft", "nvidia", "amd", "intel", "chip", "chips", "robot", "robotics", "science", "engineering", "gadget", "hacking", "developer"],
+      "blockTerms": ["movie", "movies", "tv", "television", "review roundup", "streaming", "marvel", "star wars", "trailer", "comic", "celebrity", "culture"]
+    },
+    {
+      "id": "the-verge",
+      "name": "The Verge",
+      "enabled": true,
+      "builtIn": true,
+      "type": "atom",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "contentModeOverride": "default"
+    }
+  ],
+  "filters": {
+    "requiredTerms": ["hardware", "software", "ai", "artificial intelligence", "apple", "iphone", "ipad", "mac", "macbook", "imac", "ios", "ipados", "watchos", "android", "pixel", "pc", "pcs", "windows", "linux", "chip", "chips", "cpu", "gpu", "silicon", "semiconductor", "nvidia", "amd", "intel", "arm", "qualcomm", "gadget", "gadgets", "device", "devices", "smartphone", "tablet", "laptop", "desktop", "monitor", "display", "camera", "battery", "benchmark", "benchmarks", "review", "reviews", "gaming hardware", "handheld", "security", "cybersecurity", "developer", "developers", "developer tools", "programming", "code", "coding", "cloud", "open source", "server", "robot", "robots", "robotics", "drone", "engineering", "engineering project", "science", "research", "startup", "wi-fi", "wifi", "router", "ethernet", "bluetooth", "ssd", "nvme", "nas", "firmware", "encryption", "cryptography", "passkey", "malware", "mobile app", "web browser", "messaging app", "smartphones"],
+    "blockedTerms": ["politics", "political", "government", "regulation", "regulator", "policy", "congress", "senate", "house", "white house", "election", "campaign", "democrat", "democrats", "republican", "republicans", "parliament", "minister", "prime minister", "president", "administration", "lawmakers", "lawmaker", "antitrust", "ftc", "doj", "eu commission", "tariff", "tariffs", "sanction", "sanctions", "geopolitics", "supreme court", "court", "judge", "ruling", "lawsuit", "legal battle", "ban", "tax", "taxes", "bill", "legislation", "hearing", "permit", "permitting", "subsidy", "subsidies", "trade war", "union", "labor dispute", "culture war", "media war", "award", "awards", "movie", "movies", "tv series", "streaming", "celebrity", "box office", "trailer", "netflix", "hbo", "disney+", "marvel", "star wars", "anime"],
+    "blockedUrlTerms": ["/politics/", "/policy/", "/government/", "/election/", "/campaign/", "/antitrust/", "/tariff/", "/lawsuit/", "/court/", "/tv/", "/movies/", "/entertainment/", "/culture/", "/policy"],
+    "blockedNames": ["donald trump", "trump", "joe biden", "biden", "kamala harris", "harris", "jd vance", "vance", "robert f kennedy", "rfk jr", "rfk", "putin", "vladimir putin", "xi jinping", "netanyahu", "ursula von der leyen", "lina khan", "margrethe vestager", "elon musk for president"],
+    "categoryBlockTerms": ["politics", "policy", "government", "culture", "movies", "television", "entertainment", "opinion", "streaming", "lawsuits", "legal", "business"]
+  }
+}
